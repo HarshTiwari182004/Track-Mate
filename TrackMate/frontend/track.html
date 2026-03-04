@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TrackMate - Share Location</title>
+    <meta name="description" content="Share your live location with TrackMate">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: rgba(26, 26, 36, 0.9);
+            --accent-primary: #6366f1;
+            --accent-secondary: #8b5cf6;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-gradient);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-container {
+            margin-bottom: 2rem;
+        }
+
+        .status-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .status-icon.tracking {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 20px rgba(34, 197, 94, 0);
+            }
+        }
+
+        .status-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .name-input-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-label {
+            display: block;
+            text-align: left;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-start {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 50px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-stop {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .btn-stop:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .location-info {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .location-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        .location-label {
+            color: var(--text-muted);
+        }
+
+        .location-value {
+            font-weight: 500;
+            font-family: monospace;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            border-radius: 12px;
+            padding: 1rem;
+            color: var(--danger);
+            margin-top: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .info-text {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .update-counter {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        .update-counter span {
+            color: var(--accent-primary);
+            font-weight: 600;
+        }
+
+        #debugLog {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            height: 150px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #333;
+            color: #0f0;
+            font-family: monospace;
+            font-size: 12px;
+            padding: 10px;
+            overflow-y: auto;
+            z-index: 9999;
+            pointer-events: none;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo">
+            <div class="logo-icon">📍</div>
+            <span class="logo-text">TrackMate</span>
+        </div>
+
+        <div class="card">
+            <div class="status-container">
+                <div class="status-icon" id="statusIcon">📡</div>
+                <div class="status-text" id="statusText">Ready to Track</div>
+                <div class="status-subtitle" id="statusSubtitle">Tap the button below to start sharing your location
+                </div>
+            </div>
+
+            <div class="name-input-section">
+                <label class="input-label">Your Name</label>
+                <input type="text" class="input-field" id="userName" placeholder="Enter your name..." value="">
+            </div>
+
+            <div class="name-input-section">
+                <label class="input-label">Email (Optional)</label>
+                <input type="email" class="input-field" id="userEmail" placeholder="Enter your gmail..." value="">
+            </div>
+
+            <div class="name-input-section">
+                <label class="input-label">Phone Number (Optional)</label>
+                <input type="tel" class="input-field" id="userPhone" placeholder="Enter your mobile number..." value="">
+            </div>
+
+            <button class="btn btn-start" id="trackBtn">
+                <span id="btnIcon">▶️</span>
+                <span id="btnText">Start Tracking</span>
+            </button>
+
+            <div class="location-info" id="locationInfo" style="display: none;">
+                <div class="location-row">
+                    <span class="location-label">Latitude</span>
+                    <span class="location-value" id="latValue">--</span>
+                </div>
+                <div class="location-row">
+                    <span class="location-label">Longitude</span>
+                    <span class="location-value" id="lngValue">--</span>
+                </div>
+                <div class="location-row">
+                    <span class="location-label">Accuracy</span>
+                    <span class="location-value" id="accValue">--</span>
+                </div>
+                <div class="update-counter">
+                    Updates sent: <span id="updateCount">0</span>
+                </div>
+            </div>
+
+            <div class="error-message" id="errorMessage" style="display: none;"></div>
+        </div>
+
+        <p class="info-text">
+            🔒 Your location is only shared while tracking is active.<br>
+            Location updates are sent every 3 seconds.
+        </p>
+    </div>
+
+    <div id="debugLog">Debug Log initialized...</div>
+    <script src="/static/tracker.js?v=3"></script>
+</body>
+
+</html>
